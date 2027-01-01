@@ -61,6 +61,11 @@ li p{margin-top:5px}
 .i h3{font-size:clamp(28px,3.6vw,38px);margin-top:2px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:12px 0 0}dt{font-weight:600}dd{margin:0}
 .n{font-size:15px;font-weight:500;font-style:italic}
+.tm{padding-block:5px;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.tm[aria-expanded=true]{text-decoration-style:solid}
+.tm:focus-visible{outline:2px solid currentColor;outline-offset:3px;box-shadow:none}
+#tip{position:absolute;z-index:1;width:max-content;max-width:min(300px,100vw - 24px);padding:11px 14px 13px;background:#fff;color:#2a0509;border:2px solid #2a0509;border-radius:3px;font-size:16px;line-height:1.4}
+#tip b{display:block;font-weight:600}
 footer{background:#fff;color:#1d2a33;padding-block:36px 48px}footer .in{display:grid;gap:12px}
 footer h2{font-size:26px}
 [hidden]{display:none!important}
@@ -81,7 +86,7 @@ footer h2{font-size:26px}
 <path fill="#2a0509" d="M0 412q200-26 420-6t420-8 360 4v28H0z"/>
 </svg>
 <div class="in top"><h1>Rebuild of Evangelion timeline</h1>
-<p>Four films, about 29 years of story, and most of it happens off screen. Events are in story order. Full spoilers for all four films.</p>
+<p>Four films, about 29 years of story, and most of it happens off screen. Events are in story order. Full spoilers for all four films. Tap a dotted word, like <span role="button" tabindex="0" class="tm" data-k="16" aria-expanded="false">Lilith</span>, for a short explanation.</p>
 <div class="scale" aria-label="Story time to scale"><div><b>15 years</b>Second Impact to Shinji’s call-up</div><div class="f">1.0<br>2.0</div><div><b>14 years</b>Shinji is inside Unit-01</div><div class="f">3.0<br>3.0<br>+1.0</div></div>
 <div class="fl" role="group" aria-label="Filter events"><button id="f-all" aria-pressed="true">Everything</button><button id="f-imp" aria-pressed="false">Impacts only</button><button id="f-sure" aria-pressed="false">Hide theories</button></div></div>
 </header>
@@ -99,7 +104,7 @@ footer h2{font-size:26px}
 <div><h3>How Kaworu becomes the Thirteenth</h3><p>We see that it happens, not how.</p></div>
 <div><h3>Who Mari really is</h3><p>Gendo’s memories show someone who looks like her with him and Yui at university. Fuyutsuki calls her “Maria of Iscariot”.</p></div>
 <div><h3>What Yui was really after</h3><p>Fuyutsuki says she was testing direct entry into Unit-01’s core when it absorbed her, and that she became its control system. Why she took the risk is left open.</p></div></div></div></section>
-<section style="background:#4a2f7c"><div class="in wide"><div class="hd"><h2>Only in the original series</h2><p>True of the TV series and The End of Evangelion. Don’t carry these over to the films.</p></div><div class="qs">
+<section data-series style="background:#4a2f7c"><div class="in wide"><div class="hd"><h2>Only in the original series</h2><p>True of the TV series and The End of Evangelion. Don’t carry these over to the films.</p></div><div class="qs">
 <div><h3>Adam and Lilith</h3><p>Adam is the source of the Angels, and Lilith of humanity.</p></div>
 <div><h3>Seventeen Angels</h3><p>Eighteen counting humans. Kaworu is the Seventeenth.</p></div>
 <div><h3>Yui’s wish</h3><p>She wanted an Eva to stand as eternal proof that people existed.</p></div>
@@ -108,6 +113,7 @@ footer h2{font-size:26px}
 <p>The films state two spans clearly: 15 years from Second Impact to 1.0, and 14 years from 2.0 to 3.0. Calendar years are disputed. Fan sources place 1.0 in 2015 or 2017, so this page counts from Near Third Impact.</p>
 <p>A solid dot is something the films or official shorts show or state. A hollow dot is a theory. Where the films leave a gap, this page leaves it too.</p>
 <p>Checked against EvaGeeks (<a href="https://wiki.evageeks.org/Angel">the Angels</a>, <a href="https://wiki.evageeks.org/Kaworu_Nagisa_(Rebuild)">Kaworu</a>, <a href="https://wiki.evageeks.org/Theory_and_Analysis:Evangelion_%222.5%22">the missing years</a>, <a href="https://wiki.evageeks.org/Theory_and_Analysis:Third_Impact_(NTE)">Third Impact</a>, <a href="https://wiki.evageeks.org/Evangelion_3.0">3.0</a>, <a href="https://wiki.evageeks.org/Evangelion:_3.0%2B1.0">3.0+1.0</a>), the <a href="https://evangelion.fandom.com/wiki/Impact">Evangelion Fandom wiki</a> and Wikipedia (<a href="https://en.wikipedia.org/wiki/Evangelion:_1.0_You_Are_(Not)_Alone">1.0</a>, <a href="https://en.wikipedia.org/wiki/Evangelion:_2.0_You_Can_(Not)_Advance">2.0</a>, <a href="https://en.wikipedia.org/wiki/Evangelion_3.0+1.0">3.0+1.0</a>). Unofficial fan page.</p></div></footer>
+<div id="tip" aria-live="polite" hidden></div>
 <script>{
 // Event: w = when, t = title, d = text, c = 1 if reconstructed, i = [trigger, how it ended] for an Impact
 const eras=[
@@ -182,6 +188,73 @@ const js=[['before','Before'],['film-1','1.0'],['film-2','2.0'],['gap','14 years
 $('jump').innerHTML=js.map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const A=[['Kaworu, by his own account','Until 3.0','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="5"/><circle cx="36" cy="36" r="8" fill="#fff"/>'],['Lilith','Beneath Nerv','<path fill="#fff" d="M32 6h8v60h-8zM8 22h56v8H8z"/><circle cx="36" cy="26" r="12" fill="#b98ad8"/>'],['Third Angel','2.0, Bethany Base','<path fill="none" stroke="#d9f1f4" stroke-width="7" d="M8 20q18-14 28 6t28 12M36 26v34M36 44 18 62M36 44l18 18"/>'],['Fourth Angel','1.0, Unit-01','<path fill="#fff" d="M36 8c20 0 24 22 0 50C12 30 16 8 36 8z"/><circle cx="28" cy="26" r="5" fill="#111"/><circle cx="44" cy="26" r="5" fill="#111"/>'],['Fifth Angel','1.0, Unit-01','<path fill="#d8437e" d="M10 26 36 8l26 18-18 8v30H28V34z"/><circle cx="36" cy="40" r="6" fill="#ff3b30"/>'],['Sixth Angel','1.0, Unit-01','<path fill="#7fd0ff" d="M36 4 66 36 36 42z"/><path fill="#3d8df0" d="M36 4v38L6 36z"/><path fill="#1f55c4" d="M6 36l30 6v26zM66 36l-30 6v26z"/>'],['Seventh Angel','2.0, Unit-02','<circle cx="36" cy="20" r="13" fill="none" stroke="#fff" stroke-width="5"/><path stroke="#fff" stroke-width="5" d="M36 33 18 68M36 33l18 35M36 20l7-7"/>'],['Eighth Angel','2.0, all three Evas','<circle cx="36" cy="36" r="29" fill="#ff9a3c"/><circle cx="36" cy="36" r="19" fill="#38b6a0"/><circle cx="36" cy="36" r="9" fill="#fff"/>'],['Ninth Angel','2.0 in Unit-03, then sealed in Asuka’s eye','<path fill="#111" d="M14 10h44v34L36 66 14 44z"/><path fill="#7fe0ff" d="M20 28l13 6v6zM52 28l-13 6v6z"/>'],['Tenth Angel','2.0, Unit-01','<path fill="#111" d="M12 14h48l-8 28-16 26-16-26z"/><path fill="#fff" d="M24 8h24l-4 20H28z"/><circle cx="36" cy="44" r="8" fill="#ff3b30"/>'],['Eleventh Angel','Never seen or mentioned. A true gap',''],['Twelfth Angel','3.0, sealed in Mark.06, eaten by Unit-13','<g fill="none" stroke="#111" stroke-width="6"><path d="M10 14q50 4 26 24T62 60"/><path d="M60 10Q14 20 36 38T8 58"/></g><circle cx="36" cy="37" r="7" fill="#ff3b30"/>'],['Kaworu again','3.0, moved from First to Thirteenth','<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="5"/><path stroke="#ff8a8a" stroke-width="6" d="M12 60 60 12M12 12l48 48"/>']];
 $('al').innerHTML=A.map((a,i)=>`<div${i==10?' class="no"':''}><svg viewBox="0 0 72 72" aria-hidden="true">${a[2]||'<text x="36" y="54" text-anchor="middle" font-size="52" fill="#fff">?</text>'}</svg><b>${i+1}. ${a[0]}</b>${a[1]}</div>`).join('');
+// Glossary: [pattern, name, description, 1 if so common that it is marked once per section]. Films only; the original-series section is skipped.
+const G=[
+['Evangelion Imaginary','Evangelion Imaginary','An imaginary Eva. To Shinji, it looks like a black Lilith.'],
+['Failures of Infinity|the Failures','Failures of Infinity','Red, headless, Eva-like giants left behind by Third Impact.'],
+['Key of Nebuchadnezzar','Key of Nebuchadnezzar','A secret object Gendo wants. He later uses it to become more than human.'],
+['Ayanami series','Ayanami series','A line of clones made from Yui. Every Rei belongs to it.'],
+['Shikinami clones','Shikinami series','A line of cloned Eva pilots. Asuka is the last one left.'],
+['Dummy System','Dummy System','An autopilot that fights without the pilot’s control.'],
+['Bethany Base','Bethany Base','A Nerv base in the Arctic that held the Third Angel.'],
+['Book of Life','Book of Life','Kaworu says he is written in it, so he keeps meeting Shinji again. Never explained further.'],
+['Black Moon','Black Moon','The huge sphere under Nerv headquarters. It rises during Fourth Impact.'],
+['Minus Space','Minus Space','A realm outside the normal universe, where Shinji and Gendo have their last fight.'],
+['treaty limit','Vatican Treaty','No country may have more than three active Evas.'],
+['positron rifle','Positron rifle','A giant sniper gun that fires antimatter.'],
+['(?:explosive )?collar','DSS Choker','A collar that can kill its wearer, to stop them awakening an Eva.'],
+['(?:burning )?plug','Entry plug','The capsule a pilot sits in, inserted into the Eva.'],
+['core','Core','The red orb at the heart of an Angel. Destroying it kills the Angel. Evas have one too.'],
+['spears?','Spears','Giant weapons that can start or stop an Impact. The named ones are Longinus, Cassius and Gaius.'],
+['Lilith','Lilith','The Second Angel, a white giant that Nerv keeps on a cross deep under its base.'],
+['Adams','Adams','The four giants of light seen at Second Impact. The films barely explain them.'],
+['Seele','Seele','The secret council behind Nerv. Its members appear as black monoliths.'],
+['Wille','Wille','The group Misato leads against Nerv. German for “will”.'],
+['Wunder','Wunder','Wille’s giant flying battleship. German for “miracle”.'],
+['Mark\\.06','Mark.06','An Eva built on the Moon for Seele. Kaworu is its pilot in 2.0.'],
+['Mark\\.09','Mark.09','A Nerv Eva that poses as Rei’s old Unit-00.'],
+['Unit-13','Unit-13','A four-armed Nerv Eva built for two pilots.'],
+['Tokyo-3','Tokyo-3','The fortress city above Nerv headquarters.'],
+['Village-3','Village-3','A settlement of survivors, shielded from the red land.'],
+['Unit-01','Unit-01','The Eva Shinji pilots. His mother, Yui, was absorbed into it.',1],
+['Nerv','Nerv','The organisation Gendo runs. It builds the Evas and fights the Angels.',1],
+['Angels?','Angels','Numbered beings that attack humanity. The films never say where they come from.',1],
+['(?:(?:Near )?Third |Second |Fourth |Additional )?Impact','Impact','A catastrophe that transforms life on Earth.',1],
+['Evangelions?|Evas?','Eva','Short for Evangelion. A giant, part-living machine piloted from inside.',1]];
+const gr=new RegExp('\\b(?:'+G.map(x=>`(${x[0]})`).join('|')+')\\b');
+document.querySelectorAll('main section,#angels,main~section:not([data-series])').forEach(sec=>{
+ const often=new Set();
+ sec.querySelectorAll('li,.ang>div,.qs>div').forEach(box=>{
+  const seen=new Set(),com=box.matches('.i')?seen:often;
+  // Body text first, so a heading is marked only for a term that its text lacks
+  for(const head of [false,true]){
+   const w=document.createTreeWalker(box,4),ns=[];
+   while(w.nextNode()){const e=w.currentNode.parentElement;if(!e.closest('svg,.w,.n,dt')&&!!e.closest('h3')==head)ns.push(w.currentNode)}
+   for(let n of ns)for(let at=0,m;m=gr.exec(n.data.slice(at));){
+    const k=m.slice(1).findIndex(x=>x!==undefined),set=G[k][3]?com:seen;
+    if(set.has(k)||head&&G[k][3]){at+=m.index+m[0].length;continue}
+    set.add(k);
+    const t=n.splitText(at+m.index);n=t.splitText(m[0].length);at=0;
+    // A span, not a button: a button splits the punctuation after it onto the next line
+    const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.className='tm';b.dataset.k=k;b.setAttribute('aria-expanded','false');
+    t.replaceWith(b);b.append(t);
+   }
+  }
+ });
+});
+const tip=$('tip');let open=null;
+const shut=()=>{if(open)open.setAttribute('aria-expanded','false');open=null;tip.hidden=true};
+const show=b=>{
+ shut();open=b;b.setAttribute('aria-expanded','true');
+ const [,name,text]=G[b.dataset.k];tip.innerHTML=`<b>${name}</b>${text}`;
+ tip.style.left=tip.style.top='0';tip.hidden=false;
+ const r=b.getBoundingClientRect(),W=document.documentElement.clientWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(12,Math.min(r.left+r.width/2-tip.offsetWidth/2,W-tip.offsetWidth-12))+'px';
+ tip.style.top=(r.bottom+10+h>innerHeight&&r.top-10-h>60?r.top-10-h:r.bottom+10)+scrollY+'px';
+};
+document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(b&&b!==open)show(b);else if(!tip.contains(e.target))shut()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')shut();else if((e.key=='Enter'||e.key==' ')&&e.target.matches('.tm')){e.preventDefault();e.target.click()}});
+addEventListener('resize',shut);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,lay=[...document.querySelectorAll('[data-p]')].map(g=>[g,+g.dataset.p,g.closest('svg')]),bars=[...document.querySelectorAll('.count i span')],cnt=document.querySelector('.count');
 if(calm)cnt.style.height='auto';
 let q=0;const tick=()=>{q=0;const H=innerHeight;
